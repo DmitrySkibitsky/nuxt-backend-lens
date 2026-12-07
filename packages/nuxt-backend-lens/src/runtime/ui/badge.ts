@@ -49,10 +49,14 @@ export function snapBadge(rect: BadgeRect, viewport: { width: number, height: nu
   return x < y ? { corner, x: BADGE_MARGIN, y } : { corner, x, y: BADGE_MARGIN }
 }
 
-/** The half-viewport limit keeps the badge on screen after the window shrinks. */
+/**
+ * For `.bl-badge-dock`, which gives up the horizontal distance when the badge would not fit: its
+ * width depends on its numbers, so no fixed limit works on a phone. Its height is small: half the
+ * viewport is limit enough.
+ */
 export function placementStyle({ corner, x, y }: BadgePlacement): Record<string, string> {
   return {
-    [corner.endsWith('right') ? 'right' : 'left']: `min(${x}px, 50vw)`,
+    '--bl-badge-x': `${x}px`,
     [corner.startsWith('bottom') ? 'bottom' : 'top']: `min(${y}px, 50vh)`,
   }
 }

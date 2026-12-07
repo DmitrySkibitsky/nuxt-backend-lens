@@ -99,3 +99,63 @@ test('the compact badge shows the number of problems and opens up on hover', asy
   await badgeOf(page).click()
   await expect(panel).toBeVisible()
 })
+
+test('a badge placed on a desktop stays on screen at phone widths and returns to its place', async ({ page }) => {
+  await page.goto('/stats')
+  await expect(page.getByTestId('backend-lens-badge-issues')).toBeVisible()
+  for (const [x, y] of [[620, 880], [780, 20]] as const) {
+    await page.mouse.move(10, 400)
+    await dragTo(page, x, y)
+    const placed = await box(badgeOf(page))
+    for (const width of [390, 320]) {
+      await page.setViewportSize({ width, height: 800 })
+      const narrow = await box(badgeOf(page))
+      expect(narrow.x).toBeGreaterThanOrEqual(12)
+      expect(narrow.x + narrow.width).toBeLessThanOrEqual(width - 12)
+    }
+    await page.setViewportSize(viewport)
+    expect((await box(badgeOf(page))).x).toBeCloseTo(placed.x, 0)
+  }
+})
+
+test('the strip the badge sits in does not block the page', async ({ page }) => {
+  await page.goto('/stats')
+  const badge = await box(badgeOf(page))
+  const hit = await page.evaluate(([x, y]) => document.elementFromPoint(x!, y!)?.id, [badge.x - 100, badge.y + 10])
+  expect(hit).not.toBe('backend-lens-toolbar')
+})
+
+test.describe('touch', () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true })
+
+  test('the badge is dragged by touch, and a tap opens the panel', async ({ page }) => {
+    await page.goto('/stats')
+    await expect(page.getByTestId('backend-lens-badge-issues')).toBeVisible()
+    const session = await page.context().newCDPSession(page)
+    const touch = (type: 'touchStart' | 'touchMove' | 'touchEnd', points: { x: number, y: number }[]) =>
+      session.send('Input.dispatchTouchEvent', { type, touchPoints: points })
+    const start = await box(badgeOf(page))
+    const x = start.x + start.width / 2
+    const swipe = async (from: number, to: number) => {
+      await touch('touchStart', [{ x, y: from }])
+      await touch('touchMove', [{ x, y: (from + to) / 2 }])
+      await touch('touchMove', [{ x, y: to }])
+      await touch('touchEnd', [])
+    }
+    const y = start.y + start.height / 2
+    const top = async () => Math.round((await box(badgeOf(page))).y)
+
+    // The demo page is wider than a phone, so fixed elements live in a box larger than the screen.
+    await swipe(y, y - 100)
+    await expect.poll(async () => Math.abs(await top() - (start.y - 100))).toBeLessThanOrEqual(1)
+    await swipe(y - 100, 10)
+    await expect.poll(top).toBe(12)
+    await expect(page.getByTestId('backend-lens-panel')).toHaveCount(0)
+
+    // Chrome swallows a tap that follows a swipe too closely (it only stops the fling).
+    await expect(async () => {
+      await badgeOf(page).tap({ timeout: 1000 })
+      await expect(page.getByTestId('backend-lens-panel')).toBeVisible({ timeout: 500 })
+    }).toPass()
+  })
+})

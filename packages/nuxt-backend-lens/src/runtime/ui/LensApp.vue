@@ -1,7 +1,7 @@
 <template>
   <div
     class="bl-root"
-    :class="embedded ? 'bl-embedded' : `bl-pos-${placement.corner}`"
+    :class="embedded ? 'bl-embedded' : [`bl-pos-${placement.corner}`, { 'bl-badge-dock': !open && !dragged }]"
     :style="badgeStyle"
     :data-theme="colorMode"
     data-testid="backend-lens-root"
@@ -14,6 +14,11 @@
       @open="open = true"
       @drag="rect => dragged = rect"
       @drop="drop"
+    />
+    <div
+      v-if="!embedded && !open"
+      ref="viewport"
+      class="bl-viewport"
     />
 
     <section
@@ -229,6 +234,7 @@ const placement = computed(() => badgeSettings.value.placement
   ?? { corner: lens.options.toolbar.position, x: BADGE_MARGIN, y: BADGE_MARGIN })
 const edges = computed(() => resizableEdges(placement.value.corner))
 const dragged = ref<BadgeRect>()
+const viewport = useTemplateRef<HTMLElement>('viewport')
 
 // Only the badge sits along an edge: the panel is too large for that and opens in the nearest corner.
 const badgeStyle = computed(() => {
@@ -242,9 +248,9 @@ const badgeStyle = computed(() => {
 
 function drop(rect: BadgeRect) {
   dragged.value = undefined
-  // Without scrollbars, like the box a fixed element is placed in.
-  const { clientWidth: width, clientHeight: height } = document.documentElement
-  updateBadgeSettings({ placement: snapBadge(rect, { width, height }) })
+  if (viewport.value) {
+    updateBadgeSettings({ placement: snapBadge(rect, viewport.value.getBoundingClientRect()) })
+  }
 }
 
 /** Room the toolbar panel leaves around itself; matches the 12px offset of `.bl-pos-*`. */
