@@ -137,7 +137,8 @@ button {
 
 .bl-badge-full {
   display: flex;
-  gap: 8px;
+  flex-wrap: wrap;
+  gap: 0 8px;
   align-items: center;
 }
 
@@ -169,6 +170,39 @@ button {
 .bl-badge-alert {
   color: var(--bl-error);
   font-weight: 600;
+}
+
+/*
+ * Measures the box fixed elements are placed in. No window property gives it: it excludes scrollbars,
+ * and on a phone it is larger than the screen when the page overflows sideways.
+ */
+.bl-viewport {
+  position: fixed;
+  inset: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* A strip along the edge: the spacer holds the badge's distance from its corner and shrinks first. */
+.bl-badge-dock {
+  right: 12px;
+  left: 12px;
+  display: flex;
+  pointer-events: none;
+}
+
+.bl-badge-dock::before {
+  content: "";
+  flex: 0 1 calc(var(--bl-badge-x) - 12px);
+}
+
+.bl-badge-dock.bl-pos-bottom-right,
+.bl-badge-dock.bl-pos-top-right { flex-direction: row-reverse; }
+
+.bl-badge-dock > .bl-badge {
+  flex: none;
+  max-width: 100%;
+  pointer-events: auto;
 }
 
 .bl-panel {

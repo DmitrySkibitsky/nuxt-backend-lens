@@ -28,9 +28,9 @@ describe('snapBadge', () => {
 })
 
 describe('placementStyle', () => {
-  it('anchors to the sides of the corner', () => {
-    expect(placementStyle({ corner: 'bottom-right', x: 300, y: 12 })).toEqual({ right: 'min(300px, 50vw)', bottom: 'min(12px, 50vh)' })
-    expect(placementStyle({ corner: 'top-left', x: 12, y: 90 })).toEqual({ left: 'min(12px, 50vw)', top: 'min(90px, 50vh)' })
+  it('sets the distances from the corner', () => {
+    expect(placementStyle({ corner: 'bottom-right', x: 300, y: 12 })).toEqual({ '--bl-badge-x': '300px', 'bottom': 'min(12px, 50vh)' })
+    expect(placementStyle({ corner: 'top-left', x: 12, y: 90 })).toEqual({ '--bl-badge-x': '12px', 'top': 'min(90px, 50vh)' })
   })
 })
 
