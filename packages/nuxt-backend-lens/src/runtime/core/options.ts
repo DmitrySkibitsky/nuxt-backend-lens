@@ -309,7 +309,7 @@ export function resolveOptions(input: ModuleOptions | undefined): BackendLensOpt
   return conform(mergeOptions(input ?? {}, defaultOptions), defaultOptions, '') as BackendLensOptions
 }
 
-const TOOLBAR_POSITIONS: readonly ToolbarPosition[] = ['bottom-right', 'bottom-left', 'top-right', 'top-left']
+export const TOOLBAR_POSITIONS: readonly ToolbarPosition[] = ['bottom-right', 'bottom-left', 'top-right', 'top-left']
 
 const isCount = (value: unknown, min: number) => Number.isInteger(value) && (value as number) >= min
 const isDuration = (value: unknown) => typeof value === 'number' && Number.isFinite(value) && value >= 0

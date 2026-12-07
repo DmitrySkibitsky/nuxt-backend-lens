@@ -127,8 +127,13 @@ button {
   border-radius: 999px;
   background: var(--bl-bg);
   box-shadow: 0 2px 8px rgb(0 0 0 / 15%);
+  white-space: nowrap;
   cursor: pointer;
+  touch-action: none;
+  user-select: none;
 }
+
+.bl-badge-dragging { cursor: grabbing; }
 
 /* The badge floats over the page and --bl-hover is translucent: tint the opaque background instead of replacing it. */
 .bl-badge:hover { background: linear-gradient(var(--bl-hover), var(--bl-hover)) var(--bl-bg); }
@@ -177,6 +182,11 @@ button {
 }
 
 .bl-button:hover { background: var(--bl-hover); }
+
+.bl-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
 
 .bl-panel-body {
   position: relative;

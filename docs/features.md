@@ -53,9 +53,14 @@ the source's own UI and to the raw record. Source paths can open in an editor
 Exceptions are shown above the tabs. A "timing only" note marks records from the Server-Timing
 fallback.
 
+**Badge.** When the badge covers something in the app, drag it: it sticks to the nearest edge of the
+page, anywhere along it. From the keyboard, focus it and use the arrow keys. The panel opens in the
+corner nearest to the badge. The place is kept in `localStorage`; **Settings → Reset position**
+returns to `toolbar.position`.
+
 **Size.**
-- The toolbar panel resizes by the two edges that face the page: with the default `bottom-right`
-  position, the top edge sets the height and the left edge the width.
+- The toolbar panel resizes by the two edges that face the page: in the default `bottom-right`
+  corner, the top edge sets the height and the left edge the width.
 - The border between the request list and the details is a splitter.
 - In the Nuxt DevTools tab the panel fills the tab, so only the splitter is there.
 - Handles also work from the keyboard (focus, then the arrow keys), and a double-click resets one
