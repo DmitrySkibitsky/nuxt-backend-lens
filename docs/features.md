@@ -56,7 +56,8 @@ fallback.
 **Badge.** When the badge covers something in the app, drag it: it sticks to the nearest edge of the
 page, anywhere along it. From the keyboard, focus it and use the arrow keys. The panel opens in the
 corner nearest to the badge. The place is kept in `localStorage`; **Settings → Reset position**
-returns to `toolbar.position`.
+returns to `toolbar.position`. **Settings → Size → Compact** shrinks the badge to a dot, or to the
+number of problems (issues and failed requests), until it is hovered or focused.
 
 **Size.**
 - The toolbar panel resizes by the two edges that face the page: in the default `bottom-right`

@@ -35,6 +35,17 @@ describe('placementStyle', () => {
 })
 
 describe('badge settings', () => {
+  it('keeps the size and the placement independently', () => {
+    const storage = storageWith('{"compact":"yes"}')
+    const [settings, update, stop] = useBadgeSettings(storage, undefined)
+    expect(settings.value.compact).toBe(false)
+    update({ compact: true })
+    update({ placement: { corner: 'top-left', x: 12, y: 40 } })
+    update({ placement: undefined })
+    expect(loadBadgeSettings(storage)).toEqual({ compact: true, placement: undefined })
+    stop()
+  })
+
   it('ignores missing, corrupt and invalid values', () => {
     expect(loadBadgeSettings(undefined).placement).toBeUndefined()
     expect(loadBadgeSettings(storageWith('{not json')).placement).toBeUndefined()

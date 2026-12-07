@@ -10,6 +10,7 @@
       v-if="!embedded && !open"
       :summary="summary"
       :issue-count="issueCount"
+      :compact="badgeSettings.compact"
       @open="open = true"
       @drag="rect => dragged = rect"
       @drop="drop"

@@ -66,3 +66,36 @@ test('the badge moves with the arrow keys and stays on screen in a smaller windo
   expect(small.y).toBeGreaterThanOrEqual(0)
   expect(small.y + small.height).toBeLessThanOrEqual(400)
 })
+
+test('the compact badge shows the number of problems and opens up on hover', async ({ page }) => {
+  await page.goto('/stats')
+  await expect(page.getByTestId('backend-lens-badge-issues')).toBeVisible()
+  const full = await box(badgeOf(page))
+  await badgeOf(page).click()
+  const panel = page.getByTestId('backend-lens-panel')
+  await panel.getByTestId('backend-lens-settings-toggle').click()
+  await panel.getByTestId('backend-lens-settings-badge-compact').check()
+
+  await page.reload()
+  const mark = page.getByTestId('backend-lens-badge-mark')
+  await page.mouse.move(10, 10)
+  await expect(mark).toHaveText(/^\d+$/)
+  await expect(page.getByTestId('backend-lens-badge-requests')).toBeHidden()
+  const compact = await box(badgeOf(page))
+  expect(compact.width).toBeLessThan(50)
+  expect(compact.x + compact.width).toBeCloseTo(full.x + full.width, 0)
+
+  await badgeOf(page).hover()
+  await expect(page.getByTestId('backend-lens-badge-requests')).toBeVisible()
+  await expect(mark).toBeHidden()
+
+  // It collapses towards the edge it was dropped on.
+  await dragTo(page, 1300, 300)
+  await page.mouse.move(10, 10)
+  await expect(mark).toBeVisible()
+  const moved = await box(badgeOf(page))
+  expect(moved.x + moved.width).toBeCloseTo(viewport.width - 12, 0)
+
+  await badgeOf(page).click()
+  await expect(panel).toBeVisible()
+})
