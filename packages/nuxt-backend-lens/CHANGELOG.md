@@ -1,6 +1,22 @@
 # Changelog
 
 
+## v0.1.3
+
+[compare changes](https://github.com/DmitrySkibitsky/nuxt-backend-lens/compare/v0.1.2...v0.1.3)
+
+### 🚀 Enhancements
+
+- **ui:** Drag the toolbar badge along any edge ([10e5944](https://github.com/DmitrySkibitsky/nuxt-backend-lens/commit/10e5944))
+  - When the badge covers something in the app, drag it, or focus it and use the arrow keys. It sticks to the nearest edge of the page, and the panel opens in the nearest corner. On a narrow screen it moves as far as it must to fit.
+  - The place is kept per browser; **Settings → Reset position** returns to `toolbar.position`, which is now the starting corner.
+- **ui:** Add a compact toolbar badge ([4cacb6f](https://github.com/DmitrySkibitsky/nuxt-backend-lens/commit/4cacb6f))
+  - **Settings → Size → Compact** shrinks the badge to a dot, or to the number of problems, until it is hovered or focused. See [The panel](https://github.com/DmitrySkibitsky/nuxt-backend-lens/blob/main/docs/features.md#the-panel).
+
+### ❤️ Contributors
+
+- Dmitry Skibitsky ([@DmitrySkibitsky](https://github.com/DmitrySkibitsky))
+
 ## v0.1.2
 
 [compare changes](https://github.com/DmitrySkibitsky/nuxt-backend-lens/compare/v0.1.1...v0.1.2)
