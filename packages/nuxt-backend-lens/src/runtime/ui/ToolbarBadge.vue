@@ -2,7 +2,8 @@
   <button
     type="button"
     class="bl-badge"
-    :class="{ 'bl-badge-problem': summary.errors > 0, 'bl-badge-dragging': dragging }"
+    :class="{ 'bl-badge-problem': summary.errors > 0, 'bl-badge-dragging': dragging, 'bl-badge-compact': compact }"
+    :aria-label="compact ? `Backend Lens: ${summary.requests} requests, ${issueCount} issues, ${summary.errors} failed` : undefined"
     data-testid="backend-lens-badge"
     title="Backend Lens: click to open, drag to move"
     @click="click"
@@ -13,19 +14,27 @@
     @lostpointercapture="end"
     @keydown="key"
   >
-    <span class="bl-badge-title">Backend</span>
-    <span data-testid="backend-lens-badge-requests">{{ summary.requests }} req</span>
-    <span data-testid="backend-lens-badge-queries">{{ summary.queries }} q</span>
-    <span>{{ formatMs(summary.databaseMs) }} DB</span>
     <span
-      v-if="issueCount > 0"
-      class="bl-badge-warn"
-      data-testid="backend-lens-badge-issues"
-    >{{ issueCount }} ⚠</span>
-    <span
-      v-if="summary.errors > 0"
-      class="bl-badge-alert"
-    >{{ summary.errors }} ✕</span>
+      v-if="compact"
+      class="bl-badge-mark"
+      :class="{ 'bl-badge-warn': issueCount > 0, 'bl-badge-alert': summary.errors > 0 }"
+      data-testid="backend-lens-badge-mark"
+    >{{ issueCount + summary.errors || '' }}</span>
+    <span class="bl-badge-full">
+      <span class="bl-badge-title">Backend</span>
+      <span data-testid="backend-lens-badge-requests">{{ summary.requests }} req</span>
+      <span data-testid="backend-lens-badge-queries">{{ summary.queries }} q</span>
+      <span>{{ formatMs(summary.databaseMs) }} DB</span>
+      <span
+        v-if="issueCount > 0"
+        class="bl-badge-warn"
+        data-testid="backend-lens-badge-issues"
+      >{{ issueCount }} ⚠</span>
+      <span
+        v-if="summary.errors > 0"
+        class="bl-badge-alert"
+      >{{ summary.errors }} ✕</span>
+    </span>
   </button>
 </template>
 
@@ -39,6 +48,8 @@ import { KEYBOARD_STEP } from './layout'
 defineProps<{
   summary: NavigationSummary
   issueCount: number
+  /** Show only a mark until hovered or focused. */
+  compact: boolean
 }>()
 
 const emit = defineEmits<{

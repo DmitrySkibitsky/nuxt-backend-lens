@@ -119,9 +119,6 @@ button {
 }
 
 .bl-badge {
-  display: flex;
-  gap: 8px;
-  align-items: center;
   padding: 6px 10px;
   border: 1px solid var(--bl-border);
   border-radius: 999px;
@@ -137,6 +134,35 @@ button {
 
 /* The badge floats over the page and --bl-hover is translucent: tint the opaque background instead of replacing it. */
 .bl-badge:hover { background: linear-gradient(var(--bl-hover), var(--bl-hover)) var(--bl-bg); }
+
+.bl-badge-full {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.bl-badge-mark {
+  display: block;
+  min-width: 10px;
+  font-weight: 600;
+  line-height: 18px;
+  text-align: center;
+}
+
+/* Nothing to report: a dot. */
+.bl-badge-mark:empty {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--bl-accent);
+}
+
+.bl-badge-compact:not(:hover, :focus-visible) { padding: 5px 9px; }
+.bl-badge-compact:not(:hover, :focus-visible):has(.bl-badge-mark:empty) { padding: 7px; }
+
+.bl-badge-compact:not(:hover, :focus-visible) .bl-badge-full,
+.bl-badge-compact:is(:hover, :focus-visible) .bl-badge-mark { display: none; }
+
 .bl-badge-title { font-weight: 600; }
 .bl-badge-problem { border-color: var(--bl-error); }
 

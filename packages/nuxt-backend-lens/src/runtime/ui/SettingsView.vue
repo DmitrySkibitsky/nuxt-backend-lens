@@ -261,6 +261,36 @@
         </p>
       </header>
       <section class="bl-card">
+        <h3
+          :id="`${uid}-badge`"
+          class="bl-card-title"
+        >
+          Size
+        </h3>
+        <div
+          class="bl-tiles bl-tiles-wide"
+          role="radiogroup"
+          :aria-labelledby="`${uid}-badge`"
+        >
+          <label
+            v-for="option in BADGE_SIZES"
+            :key="option.id"
+            class="bl-tile"
+          >
+            <input
+              type="radio"
+              :name="`${uid}-badge`"
+              :value="option.id"
+              :checked="badgeSettings.compact === option.compact"
+              :data-testid="`backend-lens-settings-badge-${option.id}`"
+              @change="updateBadgeSettings({ compact: option.compact })"
+            >
+            <span class="bl-tile-title">{{ option.label }}</span>
+            <span class="bl-tile-text">{{ option.text }}</span>
+          </label>
+        </div>
+      </section>
+      <section class="bl-card">
         <h3 class="bl-card-title">
           Position
         </h3>
@@ -294,6 +324,11 @@ const BINARY_EXAMPLES = [
   { os: 'NixOS', path: '/run/current-system/sw/bin/zeditor' },
   { os: 'macOS', path: '/Applications/PhpStorm.app/Contents/MacOS/phpstorm' },
   { os: 'Windows', path: 'C:\\Program Files\\JetBrains\\PhpStorm\\bin\\phpstorm64.exe' },
+]
+
+const BADGE_SIZES = [
+  { id: 'full', compact: false, label: 'Full', text: 'Requests, queries, database time and problems' },
+  { id: 'compact', compact: true, label: 'Compact', text: 'A dot, or the number of problems; opens up on hover' },
 ]
 
 const { lens, entries, editorSettings: settings, setEditorSettings, badgeSettings, updateBadgeSettings } = useLensUiState()

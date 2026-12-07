@@ -1,4 +1,4 @@
-// Where the toolbar badge sits, per browser (localStorage, shared with the DevTools tab, which is
+// Where the toolbar badge sits and how much it shows, per browser (localStorage, shared with the DevTools tab, which is
 // same-origin and shows the same settings screen).
 
 import { type Ref, ref } from 'vue'
@@ -28,6 +28,8 @@ export interface BadgePlacement {
 export interface BadgeSettings {
   /** Unset until the badge is moved: `toolbar.position` applies. */
   placement?: BadgePlacement
+  /** Only a small mark until hovered or focused. */
+  compact: boolean
 }
 
 export interface BadgeRect {
@@ -65,11 +67,11 @@ function parsePlacement(value: unknown): BadgePlacement | undefined {
 export function loadBadgeSettings(storage: Storage | undefined): BadgeSettings {
   try {
     const stored = JSON.parse(storage?.getItem(BADGE_SETTINGS_KEY) ?? 'null') as Partial<BadgeSettings> | null
-    return { placement: parsePlacement(stored?.placement) }
+    return { placement: parsePlacement(stored?.placement), compact: stored?.compact === true }
   }
   catch {
     // Blocked storage or a corrupt value: the defaults apply.
-    return {}
+    return { compact: false }
   }
 }
 
