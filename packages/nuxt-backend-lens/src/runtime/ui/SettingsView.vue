@@ -250,6 +250,33 @@
         >{{ launchError }}</span>
       </div>
     </section>
+
+    <template v-if="lens.options.toolbar.enabled">
+      <header class="bl-settings-intro">
+        <h2 class="bl-settings-title">
+          Toolbar badge
+        </h2>
+        <p class="bl-muted">
+          Drag the badge along any edge of the page, or focus it and use the arrow keys. Saved in this browser only.
+        </p>
+      </header>
+      <section class="bl-card">
+        <h3 class="bl-card-title">
+          Position
+        </h3>
+        <div>
+          <button
+            type="button"
+            class="bl-button"
+            :disabled="!badgeSettings.placement"
+            data-testid="backend-lens-settings-badge-reset"
+            @click="updateBadgeSettings({ placement: undefined })"
+          >
+            Reset position
+          </button>
+        </div>
+      </section>
+    </template>
   </form>
 </template>
 
@@ -269,7 +296,7 @@ const BINARY_EXAMPLES = [
   { os: 'Windows', path: 'C:\\Program Files\\JetBrains\\PhpStorm\\bin\\phpstorm64.exe' },
 ]
 
-const { lens, entries, editorSettings: settings, setEditorSettings } = useLensUiState()
+const { lens, entries, editorSettings: settings, setEditorSettings, badgeSettings, updateBadgeSettings } = useLensUiState()
 const uid = useId()
 const launcher = lens.editorLauncher
 const presets = editorPresets(lens.options.editor)

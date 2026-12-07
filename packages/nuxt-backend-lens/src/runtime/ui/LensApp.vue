@@ -1,33 +1,19 @@
 <template>
   <div
     class="bl-root"
-    :class="embedded ? 'bl-embedded' : `bl-pos-${lens.options.toolbar.position}`"
+    :class="embedded ? 'bl-embedded' : `bl-pos-${placement.corner}`"
+    :style="badgeStyle"
     :data-theme="colorMode"
     data-testid="backend-lens-root"
   >
-    <button
+    <ToolbarBadge
       v-if="!embedded && !open"
-      type="button"
-      class="bl-badge"
-      :class="{ 'bl-badge-problem': summary.errors > 0 }"
-      data-testid="backend-lens-badge"
-      title="Backend Lens"
-      @click="open = true"
-    >
-      <span class="bl-badge-title">Backend</span>
-      <span data-testid="backend-lens-badge-requests">{{ summary.requests }} req</span>
-      <span data-testid="backend-lens-badge-queries">{{ summary.queries }} q</span>
-      <span>{{ formatMs(summary.databaseMs) }} DB</span>
-      <span
-        v-if="issueCount > 0"
-        class="bl-badge-warn"
-        data-testid="backend-lens-badge-issues"
-      >{{ issueCount }} ⚠</span>
-      <span
-        v-if="summary.errors > 0"
-        class="bl-badge-alert"
-      >{{ summary.errors }} ✕</span>
-    </button>
+      :summary="summary"
+      :issue-count="issueCount"
+      @open="open = true"
+      @drag="rect => dragged = rect"
+      @drop="drop"
+    />
 
     <section
       v-else
@@ -215,6 +201,7 @@
 import { computed, ref, useTemplateRef } from 'vue'
 import { summarizeNavigation } from '../core/analysis'
 import { searchEntries } from '../core/search'
+import { BADGE_MARGIN, type BadgeRect, placementStyle, snapBadge } from './badge'
 import { analysisOptions, formatMs } from './format'
 import { LAYOUT_LIMITS, resizableEdges, usePanelLayout } from './layout'
 import RequestDetails from './RequestDetails.vue'
@@ -222,20 +209,42 @@ import RequestList from './RequestList.vue'
 import ResizeHandle from './ResizeHandle.vue'
 import SettingsView from './SettingsView.vue'
 import { useLensUiState } from './state'
+import ToolbarBadge from './ToolbarBadge.vue'
 
 const props = withDefaults(defineProps<{
   /** Full-size panel without badge or close button (Nuxt DevTools tab). */
   embedded?: boolean
 }>(), { embedded: false })
 
-const { lens, entries, navigations, currentNavigationId, colorMode } = useLensUiState()
+const { lens, entries, navigations, currentNavigationId, colorMode, badgeSettings, updateBadgeSettings } = useLensUiState()
 
 const open = ref(props.embedded || lens.options.toolbar.open)
 
 const panel = useTemplateRef<HTMLElement>('panel')
 const body = useTemplateRef<HTMLElement>('body')
 const { layout, set, reset, persist } = usePanelLayout(props.embedded ? 'embedded' : 'toolbar')
-const edges = resizableEdges(lens.options.toolbar.position)
+
+const placement = computed(() => badgeSettings.value.placement
+  ?? { corner: lens.options.toolbar.position, x: BADGE_MARGIN, y: BADGE_MARGIN })
+const edges = computed(() => resizableEdges(placement.value.corner))
+const dragged = ref<BadgeRect>()
+
+// Only the badge sits along an edge: the panel is too large for that and opens in the nearest corner.
+const badgeStyle = computed(() => {
+  if (props.embedded || open.value) {
+    return undefined
+  }
+  return dragged.value
+    ? { left: `${dragged.value.left}px`, top: `${dragged.value.top}px`, right: 'auto', bottom: 'auto' }
+    : placementStyle(placement.value)
+})
+
+function drop(rect: BadgeRect) {
+  dragged.value = undefined
+  // Without scrollbars, like the box a fixed element is placed in.
+  const { clientWidth: width, clientHeight: height } = document.documentElement
+  updateBadgeSettings({ placement: snapBadge(rect, { width, height }) })
+}
 
 /** Room the toolbar panel leaves around itself; matches the 12px offset of `.bl-pos-*`. */
 const VIEWPORT_MARGIN = 24

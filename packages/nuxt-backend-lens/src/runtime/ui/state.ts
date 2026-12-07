@@ -3,6 +3,7 @@ import type { ActionEntry } from '../core/actions'
 import type { BackendLens } from '../core/collector'
 import type { EditorSettings } from '../core/editor'
 import type { NavigationEntry, RequestEntry } from '../core/types'
+import { type BadgeSettings, useBadgeSettings } from './badge'
 import { useEditorSettings } from './editor'
 import type { ColorMode } from './theme'
 
@@ -17,6 +18,9 @@ export interface LensUiState {
   /** From the settings screen, per browser. */
   editorSettings: Ref<EditorSettings>
   setEditorSettings: (settings: EditorSettings) => void
+  /** The toolbar badge, per browser. */
+  badgeSettings: Ref<BadgeSettings>
+  updateBadgeSettings: (patch: Partial<BadgeSettings>) => void
 }
 
 export const LENS_UI_STATE: InjectionKey<LensUiState> = Symbol('backend-lens-ui')
@@ -29,6 +33,7 @@ export function createUiState(lens: BackendLens, colorMode: Ref<ColorMode>): [Le
   const currentNavigationId = ref(lens.navigationId)
 
   const [editorSettings, setEditorSettings, stopEditorSettings] = useEditorSettings()
+  const [badgeSettings, updateBadgeSettings, stopBadgeSettings] = useBadgeSettings()
 
   const unsubscribeStore = lens.store.subscribe(() => {
     entries.value = lens.store.entries
@@ -40,9 +45,21 @@ export function createUiState(lens: BackendLens, colorMode: Ref<ColorMode>): [Le
   const unsubscribe = () => {
     unsubscribeStore()
     stopEditorSettings()
+    stopBadgeSettings()
   }
 
-  return [{ lens, entries, navigations, actions, currentNavigationId, colorMode, editorSettings, setEditorSettings }, unsubscribe]
+  return [{
+    lens,
+    entries,
+    navigations,
+    actions,
+    currentNavigationId,
+    colorMode,
+    editorSettings,
+    setEditorSettings,
+    badgeSettings,
+    updateBadgeSettings,
+  }, unsubscribe]
 }
 
 export function useLensUiState(): LensUiState {
