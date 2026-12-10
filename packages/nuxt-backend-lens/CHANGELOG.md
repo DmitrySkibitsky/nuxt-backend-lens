@@ -1,6 +1,23 @@
 # Changelog
 
 
+## v0.1.4
+
+[compare changes](https://github.com/DmitrySkibitsky/nuxt-backend-lens/compare/v0.1.3...v0.1.4)
+
+### 🚀 Enhancements
+
+- **ui:** Colour HTTP methods by verb ([a58883b](https://github.com/DmitrySkibitsky/nuxt-backend-lens/commit/a58883b))
+- **ui:** Show request stats as icon pills ([89d9380](https://github.com/DmitrySkibitsky/nuxt-backend-lens/commit/89d9380))
+
+### 🩹 Fixes
+
+- **ui:** Truncate long repeated-request chips, expand on click ([cc7391b](https://github.com/DmitrySkibitsky/nuxt-backend-lens/commit/cc7391b))
+
+### ❤️ Contributors
+
+- Dmitry Skibitsky ([@DmitrySkibitsky](https://github.com/DmitrySkibitsky))
+
 ## v0.1.3
 
 [compare changes](https://github.com/DmitrySkibitsky/nuxt-backend-lens/compare/v0.1.2...v0.1.3)
