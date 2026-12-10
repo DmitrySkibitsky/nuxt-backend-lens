@@ -534,6 +534,29 @@ button {
   white-space: nowrap;
 }
 
+/*
+ * A repeated request's path can run to kilobytes (query strings): the chip is truncated, a click
+ * wraps it, and wrapping stops at a few lines; the title carries the whole path.
+ */
+.bl-repeated {
+  overflow: hidden;
+  max-width: min(100%, 360px);
+  background: none;
+  text-align: left;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.bl-repeated.bl-expanded {
+  display: -webkit-box;
+  max-width: 100%;
+  border-radius: 8px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
 .bl-issue-n-plus-one { color: var(--bl-n-plus-one); }
 .bl-issue-duplicate { color: var(--bl-duplicate); }
 .bl-issue-slow { color: var(--bl-warn); }

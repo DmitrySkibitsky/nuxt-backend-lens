@@ -124,6 +124,40 @@ test('repeated requests in one navigation are summarized', async ({ page }) => {
   await expect(panel.getByTestId('backend-lens-repeated')).toContainText('6× GET /api/stats')
 })
 
+test('a long repeated request is truncated, and a click shows a few lines of it', async ({ page }) => {
+  await page.goto('/clients')
+  await expect(page.locator('main td', { hasText: /^ok$/ })).toHaveCount(6)
+  const path = `/api/stats?keys=${'feature.flag.enabled,'.repeat(100)}`
+  await page.evaluate(async (url) => {
+    await fetch(url)
+    await fetch(url)
+  }, path)
+
+  const panel = await openPanel(page)
+  const chip = panel.getByTestId('backend-lens-repeated').filter({ hasText: 'feature.flag' })
+  await expect(chip).toHaveAttribute('title', `GET ${path} was requested 2 times`)
+  const size = () => chip.evaluate(element => ({
+    width: element.clientWidth,
+    height: element.clientHeight,
+    clipped: element.scrollWidth > element.clientWidth || element.scrollHeight > element.clientHeight,
+  }))
+
+  const collapsed = await size()
+  expect(collapsed.width).toBeLessThanOrEqual(360)
+  expect(collapsed.clipped).toBe(true)
+
+  await chip.click()
+  await expect(chip).toHaveAttribute('aria-expanded', 'true')
+  const expanded = await size()
+  expect(expanded.height).toBeGreaterThan(collapsed.height * 2)
+  // Three lines at most: the 2 KB path is still cut.
+  expect(expanded.height).toBeLessThan(collapsed.height * 4)
+  expect(expanded.clipped).toBe(true)
+
+  await chip.click()
+  await expect(chip).toHaveAttribute('aria-expanded', 'false')
+})
+
 test('cache events are listed', async ({ page }) => {
   await page.goto('/cached')
   await expect(page.locator('main pre')).toContainText('"cache_hit": true')
