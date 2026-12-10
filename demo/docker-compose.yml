@@ -83,7 +83,21 @@ services:
 
   queue:
     <<: *backend
-    command: ["php", "artisan", "queue:work", "--sleep=1", "--tries=1"]
+    # Wait for the database before starting the worker. Docker brings an `unless-stopped` container
+    # back on its own (after a reboot or a daemon restart) without its `depends_on`, so `db` may not
+    # be running. A worker that exits right away is restarted every few seconds, and each restart
+    # adds and removes a network interface on the host, which breaks the browser's open connections
+    # (Chrome: ERR_NETWORK_CHANGED). Waiting here keeps the container up and quiet until `db` answers.
+    command:
+      - sh
+      - -c
+      - |
+        until php -r 'exit(@fsockopen("db", 5432, $$errno, $$errstr, 2) ? 0 : 1);'; do
+          [ -n "$$waiting" ] || echo "queue: waiting for db:5432 (start the stack: docker compose up -d)"
+          waiting=1
+          sleep 10
+        done
+        exec php artisan queue:work --sleep=1 --tries=1
     # `migrate` runs migrate:fresh whenever the backend is recreated, dropping tables under a
     # running worker: let it come back instead of staying dead.
     restart: unless-stopped
