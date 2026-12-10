@@ -28,7 +28,8 @@ iframe that reads it directly, so the tab and the toolbar never disagree.
 **Summary bar** for the current navigation:
 - request, query and DB-time totals;
 - issue counts and failed requests;
-- **repeated requests**: the same method and URL fetched more than once on one screen.
+- **repeated requests**: the same method and URL fetched more than once on one screen. A long URL
+  is cut; a click on the chip shows up to three lines of it, the tooltip the whole URL.
 
 **Request list**: method (coloured by verb, GET muted so writes stand out), path, status,
 duration, query count and DB time, plus chips for N+1, duplicates and slow queries.

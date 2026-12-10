@@ -123,13 +123,19 @@
           v-if="summary.errors"
           class="bl-chip bl-status-error"
         >{{ summary.errors }} failed</span>
-        <span
+        <button
           v-for="repeated in summary.repeatedRequests"
-          :key="`${repeated.method} ${repeated.path}`"
-          class="bl-chip bl-issue-repeated"
+          :key="repeatedKey(repeated)"
+          type="button"
+          class="bl-chip bl-issue-repeated bl-repeated"
+          :class="{ 'bl-expanded': expandedRepeated.has(repeatedKey(repeated)) }"
+          :aria-expanded="expandedRepeated.has(repeatedKey(repeated))"
           data-testid="backend-lens-repeated"
           :title="`${repeated.method} ${repeated.path} was requested ${repeated.count} times`"
-        >{{ repeated.count }}× {{ repeated.method }} {{ repeated.path }}</span>
+          @click="toggleRepeated(repeatedKey(repeated))"
+        >
+          {{ repeated.count }}× {{ repeated.method }} {{ repeated.path }}
+        </button>
         <span
           v-if="summary.loaded < summary.requests"
           class="bl-muted"
@@ -204,7 +210,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref, useTemplateRef } from 'vue'
+import { computed, reactive, ref, useTemplateRef } from 'vue'
 import { summarizeNavigation } from '../core/analysis'
 import { searchEntries } from '../core/search'
 import { BADGE_MARGIN, type BadgeRect, placementStyle, snapBadge } from './badge'
@@ -287,6 +293,19 @@ const found = computed(() => searchEntries(visible.value, search.value))
 const selected = computed(() => entries.value.find(entry => entry.key === selectedKey.value))
 
 const summary = computed(() => summarizeNavigation(visible.value, analysisOptions(lens.options)))
+
+/** Repeated-request chips the user expanded, by method and path; collapsed ones are truncated. */
+const expandedRepeated = reactive(new Set<string>())
+
+function repeatedKey(repeated: { method: string, path: string }): string {
+  return `${repeated.method} ${repeated.path}`
+}
+
+function toggleRepeated(key: string): void {
+  if (!expandedRepeated.delete(key)) {
+    expandedRepeated.add(key)
+  }
+}
 
 const issueCount = computed(() => summary.value.nPlusOne + summary.value.duplicates + summary.value.slow
   + summary.value.repeatedRequests.length)
