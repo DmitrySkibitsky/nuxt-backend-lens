@@ -76,7 +76,7 @@ test('eager loading removes the N+1', async ({ page }) => {
   await page.getByLabel(/eager-load authors/).check()
   const panel = await openPanel(page)
   const eager = row(panel, '/api/books?eager=1')
-  await expect(eager).toContainText(' q')
+  await expect(eager.getByTestId('backend-lens-stat-queries')).toBeVisible()
   await expect(eager.getByTestId('backend-lens-chip-n-plus-one')).toHaveCount(0)
   await eager.click()
   await expect(querySql(panel).filter({ hasText: /from "authors"/i })).toHaveCount(1)
@@ -128,6 +128,7 @@ test('cache events are listed', async ({ page }) => {
   await page.goto('/cached')
   await expect(page.locator('main pre')).toContainText('"cache_hit": true')
   const panel = await openPanel(page)
+  await expect(row(panel, '/api/cached?fresh=1').getByTestId('backend-lens-stat-cache')).toHaveAttribute('title', /cache events?$/)
   await row(panel, '/api/cached?fresh=1').click()
   await panel.getByTestId('backend-lens-tab-cache').click()
   const cache = panel.getByTestId('backend-lens-cache')
@@ -177,7 +178,7 @@ test('the search lists request matches first and matches inside records below th
   await page.goto('/books')
   const panel = await openPanel(page)
   // Content search needs the records: wait for the prefetched query count.
-  await expect(row(panel, /GET\/api\/books\d+ ms\d+ q/)).toHaveCount(1)
+  await expect(row(panel, /GET\/api\/books\d/).getByTestId('backend-lens-stat-queries')).toHaveAttribute('title', /\d+ queries/)
   const search = panel.getByTestId('backend-lens-search')
   const list = panel.locator('.bl-list')
 

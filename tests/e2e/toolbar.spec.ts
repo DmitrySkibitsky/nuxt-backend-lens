@@ -39,7 +39,7 @@ test('the N+1 scenario shows 30 author queries pointing at BookResource', async 
   await expect(panel).toContainText('on /books')
   // Row text is concatenated without spaces: "GET/api/books200…".
   const row = requestRow(panel, /GET\/api\/books\d/)
-  await expect(row).toContainText('q')
+  await expect(row.getByTestId('backend-lens-stat-queries')).toHaveAttribute('title', /^\d+ queries, .+ in the database$/)
   await row.click()
 
   const details = panel.getByTestId('backend-lens-details')
@@ -89,7 +89,9 @@ test('a 500 is flagged and its exception shown', async ({ page }) => {
   const badge = page.getByTestId('backend-lens-badge')
   await expect(badge).toContainText('✕')
   const panel = await openPanel(page)
-  await requestRow(panel, '/api/boom').first().click()
+  const boom = requestRow(panel, '/api/boom').first()
+  await expect(boom.getByTestId('backend-lens-stat-exceptions')).toHaveAttribute('title', '1 exception')
+  await boom.click()
   await expect(panel.getByTestId('backend-lens-details')).toContainText('RuntimeException: Demo exception from /api/boom')
 })
 
@@ -98,7 +100,12 @@ test('logs of a request are listed with their levels', async ({ page }) => {
   await expect(page.locator('main pre')).toContainText('logged')
 
   const panel = await openPanel(page)
-  await requestRow(panel, '/api/logs').first().click()
+  const row = requestRow(panel, '/api/logs').first()
+  // Pills show an icon and a number; the title spells the count out.
+  await expect(row.getByTestId('backend-lens-stat-logs')).toHaveAttribute('title', /^\d+ log entries$/)
+  await expect(row.getByTestId('backend-lens-stat-duration')).toContainText(/\d ms/)
+  await expect(row.getByTestId('backend-lens-stat-cache')).toHaveCount(0)
+  await row.click()
   await panel.getByTestId('backend-lens-tab-logs').click()
   const logs = panel.getByTestId('backend-lens-logs')
   for (const message of ['Demo debug message', 'Demo info message', 'Demo warning message', 'Demo error message']) {
@@ -111,7 +118,12 @@ test('the record tabs follow the ARIA tabs pattern, keyboard included', async ({
   await expect(page.locator('main pre')).toContainText('logged')
 
   const panel = await openPanel(page)
-  await requestRow(panel, '/api/logs').first().click()
+  const row = requestRow(panel, '/api/logs').first()
+  // Pills show an icon and a number; the title spells the count out.
+  await expect(row.getByTestId('backend-lens-stat-logs')).toHaveAttribute('title', /^\d+ log entries$/)
+  await expect(row.getByTestId('backend-lens-stat-duration')).toContainText(/\d ms/)
+  await expect(row.getByTestId('backend-lens-stat-cache')).toHaveCount(0)
+  await row.click()
   const queriesTab = panel.getByRole('tab', { name: /Queries/ })
   await expect(queriesTab).toHaveAttribute('aria-selected', 'true')
   await queriesTab.focus()
