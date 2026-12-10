@@ -144,6 +144,13 @@ test('the sanctum login flow is captured: login, identity fetch, write', async (
   await expect(requestRow(panel, /GET\/api\/user200/).first()).toBeVisible()
   const write = requestRow(panel, /POST\/api\/books\/\d+\/reviews/)
   await expect(write).toContainText('201')
+
+  const read = requestRow(panel, /GET\/api\/user200/).first()
+  const color = (method: Locator) => method.evaluate(element => getComputedStyle(element).color)
+  await expect(write.locator('.bl-method')).toHaveClass(/\bbl-method-post\b/)
+  await expect(read.locator('.bl-method')).toHaveClass(/\bbl-method-get\b/)
+  expect(await color(write.locator('.bl-method'))).not.toBe(await color(read.locator('.bl-method')))
+
   await write.click()
   await expect(panel.getByTestId('backend-lens-queries')).toContainText(/insert into "reviews"/i)
 })
