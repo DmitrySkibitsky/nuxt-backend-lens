@@ -31,8 +31,10 @@ iframe that reads it directly, so the tab and the toolbar never disagree.
 - **repeated requests**: the same method and URL fetched more than once on one screen. A long URL
   is cut; a click on the chip shows up to three lines of it, the tooltip the whole URL.
 
-**Request list**: method (coloured by verb, GET muted so writes stand out), path, status,
-duration, query count and DB time, plus chips for N+1, duplicates and slow queries.
+**Request list**: method (coloured by verb, GET muted so writes stand out), path and status, then
+icon pills for duration, query count and DB time, log entries, cache events, exceptions and peak
+memory (empty counts are hidden; a pill's tooltip spells it out), plus chips for N+1, duplicates
+and slow queries.
 
 **Search**: the strip under the summary bar filters the list (case-insensitive, the current
 navigation or all of them). Requests whose method, path or status match come first. Requests that

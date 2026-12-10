@@ -11,7 +11,8 @@ test('a backend without a debug package still shows server and database time', a
   const panel = page.getByTestId('backend-lens-panel')
   const row = panel.getByRole('listitem').filter({ hasText: '/api/timing-only' })
   await expect(row).toContainText('timing only')
-  await expect(row).toContainText('DB')
+  // No query list in a timing-only record: the pill carries the database time alone.
+  await expect(row.getByTestId('backend-lens-stat-queries')).toHaveAttribute('title', /^[^,]+ in the database$/)
   await row.click()
 
   const details = panel.getByTestId('backend-lens-details')

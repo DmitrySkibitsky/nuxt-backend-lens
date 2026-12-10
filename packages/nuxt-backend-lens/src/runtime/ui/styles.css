@@ -320,7 +320,7 @@ button {
   grid-template-areas:
     "method path status"
     "metrics metrics nav";
-  gap: 2px 8px;
+  gap: 6px 8px;
   width: 100%;
   padding: 6px 10px;
   border: 0;
@@ -369,9 +369,31 @@ button {
 .bl-metrics {
   grid-area: metrics;
   display: flex;
-  gap: 10px;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+  align-items: center;
   color: var(--bl-muted);
 }
+
+.bl-stat {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+  padding: 0 6px;
+  border: 1px solid var(--bl-border-strong);
+  border-radius: 4px;
+  font-size: 11.5px;
+  line-height: 18px;
+  white-space: nowrap;
+}
+
+.bl-stat-icon {
+  flex: none;
+  width: 12px;
+  height: 12px;
+}
+
+.bl-stat-exceptions { color: var(--bl-error); }
 .bl-nav { grid-area: nav; }
 
 .bl-status-ok { color: var(--bl-ok); }
