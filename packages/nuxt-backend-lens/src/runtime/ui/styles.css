@@ -36,6 +36,11 @@
   --bl-sql-string: #b45309;
   --bl-sql-number: #c2410c;
   --bl-sql-identifier: #1f2937;
+  --bl-method-get: #3f6a96;
+  --bl-method-post: #047857;
+  --bl-method-put: #b45309;
+  --bl-method-patch: #0f766e;
+  --bl-method-delete: #dc2626;
 
   position: fixed;
   z-index: 2147483000;
@@ -70,6 +75,11 @@
   --bl-sql-string: #fdba74;
   --bl-sql-number: #ff9e64;
   --bl-sql-identifier: #e5e7eb;
+  --bl-method-get: #93b4d6;
+  --bl-method-post: #34d399;
+  --bl-method-put: #fbbf24;
+  --bl-method-patch: #5eead4;
+  --bl-method-delete: #f87171;
 
   color-scheme: dark;
 }
@@ -333,6 +343,16 @@ button {
   grid-area: method;
   font-weight: 600;
 }
+
+/* Swagger UI hues. GET, most of the list, stays muted so that writes stand out. */
+.bl-method-get { color: var(--bl-method-get); }
+.bl-method-post { color: var(--bl-method-post); }
+.bl-method-put { color: var(--bl-method-put); }
+.bl-method-patch { color: var(--bl-method-patch); }
+.bl-method-delete { color: var(--bl-method-delete); }
+
+.bl-method-head,
+.bl-method-options { color: var(--bl-muted); }
 
 .bl-path {
   grid-area: path;

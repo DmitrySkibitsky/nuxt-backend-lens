@@ -5,7 +5,10 @@
   >
     <header class="bl-details-header">
       <div class="bl-details-title">
-        <span class="bl-method">{{ entry.method }}</span>
+        <span
+          class="bl-method"
+          :class="methodClass(entry.method)"
+        >{{ entry.method }}</span>
         <span class="bl-path">{{ entry.path }}</span>
         <span
           class="bl-status"
@@ -160,7 +163,7 @@ import type { RequestEntry } from '../core/types'
 import { httpUrl } from '../core/url'
 import CacheTab from './CacheTab.vue'
 import { SOURCE_LINKS } from './editor'
-import { analysisOptions, formatAction, formatBytes, formatMs, statusClass } from './format'
+import { analysisOptions, formatAction, formatBytes, formatMs, methodClass, statusClass } from './format'
 import LogsTab from './LogsTab.vue'
 import QueriesTab from './QueriesTab.vue'
 import SourceLink from './SourceLink.vue'

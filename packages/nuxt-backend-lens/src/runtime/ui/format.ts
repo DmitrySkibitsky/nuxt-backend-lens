@@ -88,3 +88,11 @@ export const ISSUE_LABELS = {
   'duplicate': 'duplicate',
   'slow': 'slow',
 } as const
+
+const METHODS = new Set(['get', 'post', 'put', 'patch', 'delete', 'head', 'options'])
+
+/** A class for an HTTP method: only known methods, never the raw string. */
+export function methodClass(method: string): string {
+  const normalized = method.toLowerCase()
+  return `bl-method-${METHODS.has(normalized) ? normalized : 'other'}`
+}

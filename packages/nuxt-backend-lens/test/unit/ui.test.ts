@@ -4,7 +4,7 @@ import { type App, createApp, h, nextTick } from 'vue'
 import { createClockworkAdapter } from '../../src/runtime/core/adapters/clockwork'
 import { analyzeDetails } from '../../src/runtime/core/analysis'
 import { defaultOptions } from '../../src/runtime/core/options'
-import { logLevelClass } from '../../src/runtime/ui/format'
+import { logLevelClass, methodClass } from '../../src/runtime/ui/format'
 import QueriesTab from '../../src/runtime/ui/QueriesTab.vue'
 import { loadFixture } from './helpers'
 
@@ -50,5 +50,13 @@ describe('logLevelClass', () => {
     expect(logLevelClass('warning')).toBe('bl-level-warning')
     expect(logLevelClass('ERROR')).toBe('bl-level-error')
     expect(logLevelClass('x bl-root')).toBe('bl-level-other')
+  })
+})
+
+describe('methodClass', () => {
+  it('builds classes from known HTTP methods only', () => {
+    expect(methodClass('GET')).toBe('bl-method-get')
+    expect(methodClass('delete')).toBe('bl-method-delete')
+    expect(methodClass('x bl-root')).toBe('bl-method-other')
   })
 })

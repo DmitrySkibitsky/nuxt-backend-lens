@@ -28,7 +28,10 @@
           :title="entry.url"
           @click="emit('select', entry.key)"
         >
-          <span class="bl-method">{{ entry.method }}</span>
+          <span
+            class="bl-method"
+            :class="methodClass(entry.method)"
+          >{{ entry.method }}</span>
           <span class="bl-path">{{ entry.path }}</span>
           <span
             class="bl-status"
@@ -88,7 +91,7 @@ import { computed } from 'vue'
 import { analyzeDetails } from '../core/analysis'
 import { type ContentHits, describeHits } from '../core/search'
 import type { RequestEntry } from '../core/types'
-import { analysisOptions, databaseMs, formatAction, formatMs, queryCount, statusClass } from './format'
+import { analysisOptions, databaseMs, formatAction, formatMs, methodClass, queryCount, statusClass } from './format'
 import { useLensUiState } from './state'
 
 const props = defineProps<{

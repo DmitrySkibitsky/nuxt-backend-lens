@@ -30,8 +30,8 @@ iframe that reads it directly, so the tab and the toolbar never disagree.
 - issue counts and failed requests;
 - **repeated requests**: the same method and URL fetched more than once on one screen.
 
-**Request list**: method, path, status, duration, query count and DB time, plus chips for N+1,
-duplicates and slow queries.
+**Request list**: method (coloured by verb, GET muted so writes stand out), path, status,
+duration, query count and DB time, plus chips for N+1, duplicates and slow queries.
 
 **Search**: the strip under the summary bar filters the list (case-insensitive, the current
 navigation or all of them). Requests whose method, path or status match come first. Requests that
