@@ -1,6 +1,18 @@
 # Changelog
 
 
+## v0.1.5
+
+[compare changes](https://github.com/DmitrySkibitsky/nuxt-backend-lens/compare/v0.1.4...v0.1.5)
+
+### 🚀 Enhancements
+
+- **ui:** Show metrics as icon pills across the panel ([df86905](https://github.com/DmitrySkibitsky/nuxt-backend-lens/commit/df86905))
+
+### ❤️ Contributors
+
+- Dmitry Skibitsky ([@DmitrySkibitsky](https://github.com/DmitrySkibitsky))
+
 ## v0.1.4
 
 [compare changes](https://github.com/DmitrySkibitsky/nuxt-backend-lens/compare/v0.1.3...v0.1.4)
