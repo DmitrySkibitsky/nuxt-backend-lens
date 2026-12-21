@@ -1,7 +1,11 @@
 <template>
   <div class="bl-query-head">
     <span class="bl-muted">#{{ index + 1 }}</span>
-    <span class="bl-duration">{{ formatMs(query.durationMs) }}</span>
+    <StatPill
+      kind="duration"
+      :text="formatMs(query.durationMs)"
+      title="Query duration"
+    />
     <slot />
     <span
       v-if="query.callSite"
@@ -27,6 +31,7 @@ import type { DebugQuery } from '../core/types'
 import { formatFrame, formatMs, formatValue } from './format'
 import SourceLink from './SourceLink.vue'
 import SqlCode from './SqlCode.vue'
+import StatPill from './StatPill.vue'
 
 defineProps<{
   query: DebugQuery

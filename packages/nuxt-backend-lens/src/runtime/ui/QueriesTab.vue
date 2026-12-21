@@ -48,7 +48,12 @@
           class="bl-muted bl-issue-source"
           data-testid="backend-lens-issue-source"
         >from <SourceLink :location="issue.callSite" /></span>
-        <span class="bl-issue-time">{{ formatMs(issue.totalMs) }}</span>
+        <StatPill
+          class="bl-issue-time"
+          kind="duration"
+          :text="formatMs(issue.totalMs)"
+          title="Total query time"
+        />
       </li>
     </ul>
 
@@ -128,6 +133,7 @@ import { formatMs, ISSUE_LABELS } from './format'
 import QueryRow from './QueryRow.vue'
 import SourceLink from './SourceLink.vue'
 import SqlCode from './SqlCode.vue'
+import StatPill from './StatPill.vue'
 
 const props = defineProps<{
   queries: readonly DebugQuery[]

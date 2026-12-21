@@ -30,7 +30,10 @@ test('N+1 is collapsed into its first query and opens indented below it', async 
 
   await expect(page.getByTestId('backend-lens-badge-issues')).toBeVisible()
   const panel = await openPanel(page)
-  await expect(panel.getByTestId('backend-lens-summary')).toContainText('1 N+1')
+  const summary = panel.getByTestId('backend-lens-summary')
+  await expect(summary).toContainText('1 N+1')
+  await expect(summary.getByTestId('backend-lens-stat-requests')).toHaveAttribute('title', /^\d+ requests?$/)
+  await expect(summary.getByTestId('backend-lens-stat-queries')).toHaveAttribute('title', /^\d+ queries, .+ in the database$/)
 
   const books = row(panel, /GET\/api\/books\d/)
   await expect(books.getByTestId('backend-lens-chip-n-plus-one')).toBeVisible()

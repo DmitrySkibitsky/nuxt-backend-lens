@@ -104,9 +104,15 @@
         class="bl-summary"
         data-testid="backend-lens-summary"
       >
-        <span>{{ summary.requests }} requests</span>
-        <span>{{ summary.queries }} queries</span>
-        <span>{{ formatMs(summary.databaseMs) }} DB</span>
+        <StatPill
+          kind="requests"
+          :text="String(summary.requests)"
+          :title="counted(summary.requests, 'request', 'requests')"
+        />
+        <StatPill
+          kind="queries"
+          v-bind="queriesStat(summary.queries, summary.databaseMs)"
+        />
         <span
           v-if="summary.nPlusOne"
           class="bl-chip bl-issue-n-plus-one"
@@ -214,12 +220,13 @@ import { computed, reactive, ref, useTemplateRef } from 'vue'
 import { summarizeNavigation } from '../core/analysis'
 import { searchEntries } from '../core/search'
 import { BADGE_MARGIN, type BadgeRect, placementStyle, snapBadge } from './badge'
-import { analysisOptions, formatMs } from './format'
+import { analysisOptions, counted, queriesStat } from './format'
 import { LAYOUT_LIMITS, resizableEdges, usePanelLayout } from './layout'
 import RequestDetails from './RequestDetails.vue'
 import RequestList from './RequestList.vue'
 import ResizeHandle from './ResizeHandle.vue'
 import SettingsView from './SettingsView.vue'
+import StatPill from './StatPill.vue'
 import { useLensUiState } from './state'
 import ToolbarBadge from './ToolbarBadge.vue'
 

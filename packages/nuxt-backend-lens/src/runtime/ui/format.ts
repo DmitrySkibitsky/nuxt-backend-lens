@@ -96,3 +96,22 @@ export function methodClass(method: string): string {
   const normalized = method.toLowerCase()
   return `bl-method-${METHODS.has(normalized) ? normalized : 'other'}`
 }
+
+export function counted(count: number, one: string, many: string): string {
+  return `${count} ${count === 1 ? one : many}`
+}
+
+/** Text and tooltip of a queries pill; an unknown part is left out. */
+export function queriesStat(queries: number | undefined, dbMs: number | undefined): { text: string, title: string } {
+  const text: string[] = []
+  const title: string[] = []
+  if (queries !== undefined) {
+    text.push(String(queries))
+    title.push(counted(queries, 'query', 'queries'))
+  }
+  if (dbMs !== undefined) {
+    text.push(formatMs(dbMs))
+    title.push(`${formatMs(dbMs)} in the database`)
+  }
+  return { text: text.join(' · '), title: title.join(', ') }
+}

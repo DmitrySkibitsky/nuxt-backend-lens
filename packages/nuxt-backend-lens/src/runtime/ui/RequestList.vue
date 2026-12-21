@@ -38,17 +38,11 @@
             :class="statusClass(entry.status)"
           >{{ entry.status }}</span>
           <span class="bl-metrics">
-            <span
+            <StatPill
               v-for="stat in stats(entry)"
               :key="stat.kind"
-              class="bl-stat"
-              :class="`bl-stat-${stat.kind}`"
-              :title="stat.title"
-              :data-testid="`backend-lens-stat-${stat.kind}`"
-            >
-              <StatIcon :name="stat.kind" />
-              {{ stat.text }}
-            </span>
+              v-bind="stat"
+            />
             <span
               v-if="entry.detailsState === 'loaded' && !queryCount(entry) && entry.details?.note"
               class="bl-muted"
@@ -99,8 +93,9 @@ import { computed } from 'vue'
 import { analyzeDetails } from '../core/analysis'
 import { type ContentHits, describeHits } from '../core/search'
 import type { RequestEntry } from '../core/types'
-import { analysisOptions, databaseMs, formatAction, formatBytes, formatMs, methodClass, queryCount, statusClass } from './format'
-import StatIcon, { type StatKind } from './StatIcon.vue'
+import { analysisOptions, counted, databaseMs, formatAction, formatBytes, formatMs, methodClass, queriesStat, queryCount, statusClass } from './format'
+import type { StatKind } from './StatIcon.vue'
+import StatPill from './StatPill.vue'
 import { useLensUiState } from './state'
 
 const props = defineProps<{
@@ -138,12 +133,7 @@ function actionLabel(entry: RequestEntry): string {
 interface Stat {
   kind: StatKind
   text: string
-  /** Spelled out: the pill shows an icon and a number only. */
   title: string
-}
-
-function counted(count: number, one: string, many: string): string {
-  return `${count} ${count === 1 ? one : many}`
 }
 
 function stats(entry: RequestEntry): Stat[] {
@@ -153,17 +143,7 @@ function stats(entry: RequestEntry): Stat[] {
   const queries = details && (details.queries.length || !details.note) ? details.queries.length : undefined
   const dbMs = databaseMs(entry, lens.options)
   if (queries !== undefined || dbMs !== undefined) {
-    const text: string[] = []
-    const title: string[] = []
-    if (queries !== undefined) {
-      text.push(String(queries))
-      title.push(counted(queries, 'query', 'queries'))
-    }
-    if (dbMs !== undefined) {
-      text.push(formatMs(dbMs))
-      title.push(`${formatMs(dbMs)} in the database`)
-    }
-    result.push({ kind: 'queries', text: text.join(' · '), title: title.join(', ') })
+    result.push({ kind: 'queries', ...queriesStat(queries, dbMs) })
   }
   if (details?.logs.length) {
     result.push({ kind: 'logs', text: String(details.logs.length), title: counted(details.logs.length, 'log entry', 'log entries') })

@@ -382,7 +382,9 @@ button {
   padding: 0 6px;
   border: 1px solid var(--bl-border-strong);
   border-radius: 4px;
+  color: var(--bl-muted);
   font-size: 11.5px;
+  font-weight: 400;
   line-height: 18px;
   white-space: nowrap;
 }
@@ -415,7 +417,8 @@ button {
 .bl-details-meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 6px 12px;
+  align-items: center;
   margin-top: 4px;
   color: var(--bl-muted);
 }
@@ -466,12 +469,8 @@ button {
 .bl-query-head {
   display: flex;
   gap: 10px;
-  margin-bottom: 2px;
-}
-
-.bl-duration {
-  font-weight: 600;
-  min-width: 56px;
+  align-items: center;
+  margin-bottom: 4px;
 }
 
 /* rtl makes the ellipsis cut the start of long paths; <bdi> keeps the text itself left-to-right. */
@@ -550,7 +549,7 @@ button {
 .bl-summary {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 12px;
+  gap: 4px 6px;
   align-items: center;
   padding: 6px 10px;
   border-bottom: 1px solid var(--bl-border);
@@ -651,10 +650,7 @@ button {
   overflow-wrap: anywhere;
 }
 
-.bl-issue-time {
-  margin-left: auto;
-  white-space: nowrap;
-}
+.bl-issue-time { margin-left: auto; }
 
 .bl-table {
   width: 100%;
@@ -672,7 +668,12 @@ button {
   color: var(--bl-muted);
   font-weight: 600;
 }
-.bl-cache-count { margin-right: 12px; }
+
+.bl-cache-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+}
 .bl-cache-type { font-weight: 600; }
 .bl-cache-hit .bl-cache-type { color: var(--bl-ok); }
 .bl-cache-miss .bl-cache-type { color: var(--bl-warn); }

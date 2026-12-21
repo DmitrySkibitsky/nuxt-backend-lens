@@ -2,13 +2,15 @@
   <div data-testid="backend-lens-cache">
     <p
       v-if="cache.length"
-      class="bl-muted"
+      class="bl-cache-counts"
     >
-      <span
+      <StatPill
         v-for="(count, type) in counts"
         :key="type"
-        class="bl-cache-count"
-      >{{ type }}: {{ count }}</span>
+        kind="cache"
+        :text="`${type} · ${count}`"
+        :title="counted(count, `cache ${type} event`, `cache ${type} events`)"
+      />
     </p>
     <table
       v-if="cache.length"
@@ -59,8 +61,9 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import type { DebugCacheEvent } from '../core/types'
-import { formatMs } from './format'
+import { counted, formatMs } from './format'
 import SourceLink from './SourceLink.vue'
+import StatPill from './StatPill.vue'
 
 const props = defineProps<{
   cache: readonly DebugCacheEvent[]
