@@ -623,9 +623,10 @@ button {
   border-radius: 4px;
 }
 
+/* Zero basis: a long statement wraps inside the toggle instead of pushing the time to the next line. */
 .bl-issue-toggle {
   display: flex;
-  flex: 1 1 auto;
+  flex: 1 1 0;
   gap: 8px;
   align-items: baseline;
   min-width: 0;
