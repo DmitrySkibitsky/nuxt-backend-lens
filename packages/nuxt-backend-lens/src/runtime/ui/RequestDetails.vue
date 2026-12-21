@@ -23,8 +23,17 @@
         >
           {{ details.controller }}
         </SourceLink>
-        <span>{{ formatMs(details?.durationMs ?? entry.durationMs) }}</span>
-        <span v-if="details?.memoryBytes">{{ formatBytes(details.memoryBytes) }}</span>
+        <StatPill
+          kind="duration"
+          :text="formatMs(details?.durationMs ?? entry.durationMs)"
+          :title="details?.durationMs === undefined ? 'Request duration' : 'Duration reported by the backend'"
+        />
+        <StatPill
+          v-if="details?.memoryBytes"
+          kind="memory"
+          :text="formatBytes(details.memoryBytes)"
+          title="Peak memory"
+        />
         <span v-if="entry.ref">via {{ entry.ref.adapter }}</span>
         <span
           v-if="action"
@@ -167,6 +176,7 @@ import { analysisOptions, formatAction, formatBytes, formatMs, methodClass, stat
 import LogsTab from './LogsTab.vue'
 import QueriesTab from './QueriesTab.vue'
 import SourceLink from './SourceLink.vue'
+import StatPill from './StatPill.vue'
 import { useLensUiState } from './state'
 import TimelineTab from './TimelineTab.vue'
 

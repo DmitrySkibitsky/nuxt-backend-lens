@@ -54,6 +54,7 @@ test('the N+1 scenario shows 30 author queries pointing at BookResource', async 
   await expect(authorRows).toHaveCount(30)
   for (const authorRow of (await authorRows.all()).slice(0, 3)) {
     await expect(authorRow.locator(':scope > .bl-query-head')).toContainText('BookResource.php:29')
+    await expect(authorRow.locator(':scope > .bl-query-head').getByTestId('backend-lens-stat-duration')).toContainText(/\d ms/)
   }
 
   expect(errors).toEqual([])

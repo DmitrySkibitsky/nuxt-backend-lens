@@ -17,6 +17,9 @@
       />
       <path d="M8 4.5V8l2.5 1.5" />
     </template>
+    <template v-else-if="name === 'requests'">
+      <path d="M5 13V3M2 6l3-3 3 3M11 3v10M8 10l3 3 3-3" />
+    </template>
     <template v-else-if="name === 'queries'">
       <ellipse
         cx="8"
@@ -52,7 +55,7 @@
 </template>
 
 <script setup lang="ts">
-export type StatKind = 'duration' | 'queries' | 'logs' | 'cache' | 'exceptions' | 'memory'
+export type StatKind = 'duration' | 'requests' | 'queries' | 'logs' | 'cache' | 'exceptions' | 'memory'
 
 defineProps<{
   name: StatKind

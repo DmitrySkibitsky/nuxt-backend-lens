@@ -26,7 +26,7 @@ iframe that reads it directly, so the tab and the toolbar never disagree.
 ## The panel
 
 **Summary bar** for the current navigation:
-- request, query and DB-time totals;
+- request, query and DB-time totals, as the same icon pills the request list uses;
 - issue counts and failed requests;
 - **repeated requests**: the same method and URL fetched more than once on one screen. A long URL
   is cut; a click on the chip shows up to three lines of it, the tooltip the whole URL.
