@@ -114,6 +114,18 @@ test('duplicate queries are reported with their counts', async ({ page }) => {
   await expect(members).toHaveCount(0)
 })
 
+test('the total time of an issue stays beside its statement in a narrow panel', async ({ page }) => {
+  await page.setViewportSize({ width: 800, height: 720 })
+  await page.goto('/stats')
+  const panel = await openPanel(page)
+  await row(panel, '/api/stats').click()
+  const issue = panel.getByTestId('backend-lens-issues').getByRole('listitem').first()
+  const toggle = (await issue.getByTestId('backend-lens-issue-duplicate').boundingBox())!
+  const time = (await issue.getByTestId('backend-lens-stat-duration').boundingBox())!
+  expect(time.y).toBeLessThan(toggle.y + toggle.height)
+  expect(time.x).toBeGreaterThanOrEqual(toggle.x + toggle.width)
+})
+
 test('the slow query is flagged', async ({ page }) => {
   await page.goto('/slow')
   const panel = await openPanel(page)
